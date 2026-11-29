@@ -15,6 +15,8 @@
 - `npm run dev` — ambiente de desenvolvimento
 - `npm run build` — build de produção
 - `npm run start` — servidor de produção
+- `npm run lint` — análise de código com ESLint
+- `npm run format` — formatação de arquivos com Prettier
 
 ## Observação de segurança
 

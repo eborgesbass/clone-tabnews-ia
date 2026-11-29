@@ -9,8 +9,6 @@ export default function ConfettiLoader() {
   const [shouldRender, setShouldRender] = useState(false);
 
   useEffect(() => {
-    let timeoutId: ReturnType<typeof setTimeout> | undefined;
-
     if ("requestIdleCallback" in window) {
       const id = window.requestIdleCallback(() => setShouldRender(true), {
         timeout: 2000,
@@ -19,7 +17,7 @@ export default function ConfettiLoader() {
       return () => window.cancelIdleCallback(id);
     }
 
-    timeoutId = setTimeout(() => setShouldRender(true), 1);
+    const timeoutId = setTimeout(() => setShouldRender(true), 1);
 
     return () => clearTimeout(timeoutId);
   }, []);
