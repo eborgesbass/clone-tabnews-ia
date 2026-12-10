@@ -32,7 +32,7 @@ export default async function Home() {
     <main className="under-construction">
       <ConfettiLoader />
       <div className="content">
-        <span className="badge">Em manutenção</span>
+        <span className="badge">Em construção</span>
         <h1>
           Estamos nesse exato momento reconstruindo o TabNews, um lugar na
           internet para quem trabalha com tecnologia e precisa consumir
