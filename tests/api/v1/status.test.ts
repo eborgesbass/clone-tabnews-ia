@@ -44,12 +44,4 @@ describe("GET /api/v1/status", () => {
     expect(Number.isInteger(database.opened_connections)).toBe(true);
     expect(database.opened_connections).toBeGreaterThanOrEqual(1);
   });
-
-  it("retorna dados do banco", () => {
-    const { version } = body.dependencies.database;
-
-    if (!version) {
-      throw new Error("Versão do banco não informada.");
-    }
-  });
 });

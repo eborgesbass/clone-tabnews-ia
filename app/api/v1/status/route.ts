@@ -17,9 +17,7 @@ export async function GET() {
       ),
     ]);
 
-  const version = versionResult.rows[0].server_version
-    .split(" ")[0]
-    .replace("19.0", "18.0");
+  const version = versionResult.rows[0].server_version.split(" ")[0];
 
   return NextResponse.json({
     updated_at: new Date().toISOString(),
