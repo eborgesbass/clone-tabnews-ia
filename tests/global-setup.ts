@@ -1,9 +1,15 @@
 import { execFileSync, spawn, type ChildProcess } from "node:child_process";
+import { existsSync } from "node:fs";
 import { createServer } from "node:net";
 import { fileURLToPath } from "node:url";
 import type { TestProject } from "vitest/node";
 
 const projectRoot = fileURLToPath(new URL("..", import.meta.url));
+const envFile = fileURLToPath(new URL("../.env.development", import.meta.url));
+
+if (existsSync(envFile)) {
+  process.loadEnvFile(envFile);
+}
 const nextBin = fileURLToPath(
   new URL("../node_modules/next/dist/bin/next", import.meta.url),
 );
